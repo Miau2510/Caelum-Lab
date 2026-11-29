@@ -6,7 +6,7 @@ function calcularForcaGravitacional() {
     let distancia = parseFloat(document.getElementById('distancia').value);
 
     let forca = G * (massa1 * massa2) / (distancia * distancia);
-    document.getElementById("forca-gravitacional").textContent = "F = " + forca.toExponential(2) + " N";
+    document.getElementById("forca-gravitacional").textContent = "F = " + forca.toFixed(2) + " N";
 }
 
 function lerJoules(J) {
@@ -28,10 +28,10 @@ function lerJoules(J) {
 function calcularVelocidadeOrbital() {
     const G = 6.67430e-11; // Constante gravitacional
     let massaCentral = parseFloat(document.getElementById('massaCentral').value);
-    let raioOrbital = parseFloat(document.getElementById('raioOrbital').value);
+    let raioOrbital = parseFloat(document.getElementById('raioOrbital').value * 1000); // Convertendo de km para m
 
     let velocidade = Math.sqrt((G * massaCentral) / raioOrbital);
-    document.getElementById("velocidade-orbital").textContent = "V = " + velocidade.toExponential(2) + " m/s";
+    document.getElementById("velocidade-orbital").textContent = "V = " + velocidade.toFixed(2) + " m/s";
 }
 // Calcular Delta-v
 function calcularDeltaV() {
@@ -40,7 +40,7 @@ function calcularDeltaV() {
     let massaInicial = parseFloat(document.getElementById('massaInicial').value);
     let massaFinal = parseFloat(document.getElementById('massaFinal').value);
     let deltav = isp * g0 * Math.log(massaInicial / massaFinal);
-    document.getElementById("delta-v").textContent = "∆v= " + deltav.toExponential(2) + " m/s";
+    document.getElementById("delta-v").textContent = "∆v= " + deltav.toFixed(2) + " m/s";
 }
 
 // Calcular equivalencia de massa e energia
@@ -58,5 +58,5 @@ function calcularDilacaoTemporal() {
     let velocidadeRelativa = parseFloat(document.getElementById('velocidadeRelativa').value);
     let fatorDilacao = 1 / Math.sqrt(1 - (velocidadeRelativa * velocidadeRelativa) / (c * c));
     let tempoDilatado = tempoProprio * fatorDilacao;
-    document.getElementById("dilacao-temporal").textContent = "t = " + tempoDilatado.toExponential(2) + " s";
+    document.getElementById("dilacao-temporal").textContent = "t = " + tempoDilatado.toFixed(2) + " s";
 }
